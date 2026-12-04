@@ -38,6 +38,13 @@ jobs:
                           if response.status != 200 or not check(data):
                               raise RuntimeError(f"Unexpected response from {path}")
                           print(f"PASS {path} HTTP 200",flush=True)
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(BASE+"/admin/monitoreo",headers={"User-Agent":"PixBenPostDeployCheck/1.0","Cache-Control":"no-cache"}),timeout=20) as response:
+                          raise RuntimeError("Monitoring endpoint must require authentication")
+                  except HTTPError as error:
+                      if error.code != 401:
+                          raise RuntimeError(f"Monitoring endpoint returned HTTP {error.code}, expected 401")
+                      print("PASS /admin/monitoreo HTTP 401 (protected)",flush=True)
                   print("POST_DEPLOY_API_OK",flush=True)
                   break
               except Exception as exc:
