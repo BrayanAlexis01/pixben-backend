@@ -33,3 +33,10 @@ build/
 .vscode/
 .env
 application-local.properties
+
+
+logs/
+*.log
+
+backups/
+*.sql.tmp
