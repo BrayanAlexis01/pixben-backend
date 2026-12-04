@@ -1,4 +1,3 @@
-
 package com.pixben.config;
 
 import com.pixben.service.EstadoDependenciasService;
@@ -6,13 +5,11 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
 @Configuration
 @EnableScheduling
-@Profile("laboratorio")
 public class MantenimientoProgramado {
 
     private static final Logger log =
@@ -25,7 +22,7 @@ public class MantenimientoProgramado {
         this.dependencias = dependencias;
     }
 
-    @Scheduled(cron = "${pixben.monitoreo.cron:-}")
+    @Scheduled(cron = "${pixben.monitoreo.cron:0 0 9 * * *}", zone = "America/Lima")
     public void verificarSistema() {
 
         Map<String, Object> estado =
